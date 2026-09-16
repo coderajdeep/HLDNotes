@@ -454,3 +454,5 @@ The key distinction to remember is:
 
 **Polling = "Ask repeatedly."**  
 **Long polling = "Ask, then wait for the answer."**
+
+[ChatGPT](https://chatgpt.com/share/6aaa1ccd-43f0-83ee-b74d-38345248670b)
