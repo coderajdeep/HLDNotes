@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="x-dns-prefetch-control" content="off">
+<meta name="viewport" content="width=device-width">
+<title>System design study guide</title>
+<style>
+body{max-width:46rem;margin:2rem auto;padding:0 1rem;font:16px/1.6 system-ui,sans-serif;color:#1f1e1d;background:#fff;overflow-wrap:break-word}
+p,h1,h2,h3,h4,h5,h6,li,td,th,figcaption{unicode-bidi:plaintext}
+h1,h2,h3,h4,h5,h6{line-height:1.3}
+img{max-width:100%;height:auto}
+.crop{display:inline-block;position:relative;overflow:hidden;max-width:100%}
+.crop img{position:absolute;max-width:none}
+figure{margin:1.5rem 0}
+figcaption{color:#5e5d59;font-size:.875rem}
+[data-align=center]{display:block;margin-inline:auto;text-align:center}
+[data-align=right]{display:block;margin-left:auto;text-align:right}
+table{border-collapse:collapse;margin:1rem 0}
+th,td{border:1px solid #d1cfc5;padding:.4rem .6rem;vertical-align:top}
+th{background:#f5f4ed;text-align:start}
+table[data-door-borders] :is(th,td){border-width:0}
+table[data-door-borders=horizontal] :is(th,td){border-block-width:1px}
+pre,code{font-family:ui-monospace,monospace;font-size:.875em;background:#f5f4ed}
+pre{padding:1rem;white-space:pre-wrap}
+pre code{font-size:inherit}
+blockquote{margin-inline:0;padding-inline-start:1rem;border-inline-start:3px solid #d1cfc5}
+blockquote[data-callout]{position:relative;padding:10px 16px 10px 44px;border:0;border-radius:12px;background:14px 13px/20px no-repeat;color:#1f1e1d;color-scheme:light;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+blockquote[data-callout=info]{background-color:#e5effb;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%231757ac' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.376'/%3E%3Ccircle cx='10' cy='6.5' r='.375' fill='%231757ac'/%3E%3Cpath d='M10 9.63V13.38'/%3E%3C/svg%3E")}
+blockquote[data-callout=success]{background-color:#def2e0;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23006c10' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='10' cy='10' r='7.375'/%3E%3Cpath d='M6.75 10.375L9.25 13.125L13.25 7.375'/%3E%3C/svg%3E")}
+blockquote[data-callout=warning]{background-color:#fef6e3;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20' fill='none' stroke='%23794c02' stroke-width='1.25' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M15.958 11.5L12.727 6.24C11.824 4.77 11.373 4.04 10.794 3.79C10.287 3.57 9.713 3.57 9.206 3.79C8.627 4.04 8.176 4.77 7.273 6.24L4.042 11.5C3.063 13.09 2.574 13.89 2.63 14.55C2.679 15.12 2.972 15.64 3.434 15.98C3.964 16.38 4.899 16.38 6.769 16.38L13.231 16.38C15.101 16.38 16.036 16.38 16.566 15.98C17.028 15.64 17.321 15.12 17.37 14.55C17.426 13.89 16.937 13.09 15.958 11.5ZM10 7.62V10.38'/%3E%3Ccircle cx='10' cy='13' r='.375' fill='%23794c02'/%3E%3C/svg%3E")}
+.callout-lead{position:absolute;left:14px;opacity:0}
+blockquote[data-callout]>:first-child{margin-top:0}
+blockquote[data-callout]>:last-child{margin-bottom:0}
+li>p{margin:.25rem 0}
+li[data-checked]{list-style:none}
+li[data-checked]>:is(p,h1,h2,h3,h4,h5,h6):first-child{display:inline}
+mark{background:#fde5b4}
+mark[data-color=green]{background:#c7eac5}
+mark[data-color=blue]{background:#cfe2f9}
+mark[data-color=pink]{background:#f7d3e0}
+mark[data-color=purple]{background:#e0dcf8}
+mark[data-color=grey]{background:#e1e1de}
+mark[data-color=red]{background:#f9bebe}
+mark[data-color=orange]{background:#f7d9ca}
+mark[data-color=teal]{background:#bfeee5}
+[data-bg-deep]{color-scheme:dark;color:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+[data-bg-deep] a[href]{color:light-dark(#00e,#9dc8f7)}
+[data-bg-deep] code{background:#fff3;background:light-dark(#f5f4ed,#fff3)}
+a mark[data-bg-deep]{text-decoration:underline}
+[data-bg-deep] figcaption{color:inherit}
+[data-bg-deep] :is(pre,:is(mark,th,[data-bg]):not([data-bg-deep])){color-scheme:light;color:#1f1e1d}
+[data-text-color=red]{color:#a42528;color:light-dark(#a42528,#f17778)}
+[data-text-color=yellow]{color:#895902;color:light-dark(#895902,#e49c06)}
+[data-text-color=green]{color:#006c10;color:light-dark(#006c10,#53c556)}
+[data-text-color=teal]{color:#006674;color:light-dark(#006674,#00c2c9)}
+[data-text-color=purple]{color:#5437b8;color:light-dark(#5437b8,#a89af0)}
+[data-text-color=grey]{color:#5e5e5e;color:light-dark(#5e5e5e,#a4a4a4)}
+[data-text-color=orange]{color:#90370f;color:light-dark(#90370f,#f18a59)}
+[data-text-color=pink]{color:#902552;color:light-dark(#902552,#ee7fac)}
+@supports not (color:light-dark(#000,#fff)){[data-bg-deep] [data-text-color]{color:inherit}}
+[data-door-font=sans]{font-family:system-ui}
+[data-door-font=serif]{font-family:Georgia}
+[data-door-font=mono]{font-family:ui-monospace}
+[data-door-font=arial]{font-family:Arial}
+[data-door-font=courier]{font-family:Courier New}
+[data-door-font=georgia]{font-family:Georgia}
+[data-door-font=helvetica]{font-family:Helvetica}
+[data-door-font=times]{font-family:Times New Roman}
+[data-door-font=verdana]{font-family:Verdana}
+</style>
+</head>
+<body>
+<h1 id="system-design-study-guide">System design study guide</h1>
+<p>Dec 15, 2026 @Rajdeep Mallick</p>
+<h2 id="how-to-use-this-guide">How to use this guide</h2>
+<p>Work through all 32 <a href="https://www.hellointerview.com/learn/system-design/problem-breakdowns/bitly">Hello Interview problem breakdowns</a> in three phases: 4 Easy, 16 Medium, then 12 Hard. The order teaches one new pattern at a time, so each problem builds on the ones before it.</p>
+<p>For every problem:</p>
+<ol><li><p>Read any pattern or technology page marked for it below before you start.</p></li><li><p>Attempt it yourself first (&quot;Try it yourself first&quot; or Guided Practice), then read the breakdown.</p></li><li><p>Take the 15-question quiz at the end to find gaps.</p></li><li><p>Tick the problem off here.</p></li></ol>
+<p>Pace: 2–3 problems a week takes about 3 months in total.</p>
+<h2 id="the-7-patterns">The 7 patterns</h2>
+<p>Read each pattern just before the first problem that uses it, not all at once. Before Phase 3, reread all seven: every Hard problem combines them.</p>
+<table><thead><tr><th>Pattern</th><th>Read before</th><th>Phase</th></tr></thead><tbody><tr><td>Scaling Reads</td><td>#1 Bitly</td><td>1</td></tr><tr><td>Handling Large Blobs</td><td>#4 Dropbox</td><td>1</td></tr><tr><td>Dealing with Contention</td><td>#8 Ticketmaster</td><td>2</td></tr><tr><td>Real-time Updates</td><td>#10 WhatsApp</td><td>2</td></tr><tr><td>Managing Long Running Tasks</td><td>#12 LeetCode</td><td>2</td></tr><tr><td>Scaling Writes</td><td>#14 Strava</td><td>2</td></tr><tr><td>Multi-step Processes</td><td>#20 Notification System</td><td>2</td></tr></tbody></table>
+<p>In Phase 3, check the &quot;Pattern:&quot; boxes inside each problem and skim those pages again first.</p>
+<h2 id="phase-1-foundations-easy">Phase 1: Foundations (Easy)</h2>
+<p>Before starting, read the Scaling Reads and Handling Large Blobs patterns, plus the Redis and Postgres pages under Key Technologies.</p>
+<ul><li data-checked="false"><p><input type="checkbox" disabled> 1. Bitly</p><ul><li><p>Written for beginners: the interview framework, caching, indexing, ID generation.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 2. Yelp</p><ul><li><p>Scaling reads again, plus search and geospatial basics.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 3. Local Delivery Service (Gopuff)</p><ul><li><p>Geo-based reads and inventory.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 4. Dropbox</p><ul><li><p>Large file storage: blob stores, presigned URLs, chunking.</p></li></ul></li></ul>
+<h2 id="phase-2-core-problems-medium">Phase 2: Core problems (Medium)</h2>
+<p>Each problem here adds one new pattern or deepens one you know. Read the pattern page marked &quot;Read first&quot; before that problem.</p>
+<ul><li data-checked="false"><p><input type="checkbox" disabled> 5. FB News Feed</p><ul><li><p>Fan-out on read vs. write, the classic feed problem.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 6. Instagram</p><ul><li><p>News feed plus media uploads.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 7. YouTube</p><ul><li><p>Large blobs plus video processing.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 8. Ticketmaster</p><ul><li><p>Read first: Dealing with Contention. Locking and double-booking; asked very often.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 9. Online Auction</p><ul><li><p>Contention again, now with live updates.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 10. WhatsApp</p><ul><li><p>Read first: Real-time Updates, and Kafka under Key Technologies. WebSockets, presence.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 11. FB Live Comments</p><ul><li><p>Real-time at scale with pub/sub.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 12. LeetCode</p><ul><li><p>Read first: Managing Long Running Tasks. Queues and workers.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 13. Job Scheduler</p><ul><li><p>Long-running tasks plus heavy writes.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 14. Strava</p><ul><li><p>Read first: Scaling Writes. Writes plus real-time.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 15. Tinder</p><ul><li><p>Geo queries plus heavy write traffic from swipes.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 16. Rate Limiter</p><ul><li><p>An infrastructure building block.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 17. Distributed Cache</p><ul><li><p>Infrastructure; deepens your caching knowledge.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 18. News Aggregator</p><ul><li><p>Collecting and serving content at read scale.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 19. Price Tracking Service</p><ul><li><p>Crawling, scheduling and alerts.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 20. Notification System</p><ul><li><p>Read first: Multi-step Processes. Retries and fan-out.</p></li></ul></li></ul>
+<h2 id="phase-3-advanced-problems-hard">Phase 3: Advanced problems (Hard)</h2>
+<p>There are no new patterns in this phase. Reread all seven patterns before #21, then check each problem&#39;s &quot;Pattern:&quot; boxes before you start it.</p>
+<ul><li data-checked="false"><p><input type="checkbox" disabled> 21. YouTube Top K</p><ul><li><p>Read first: Flink under Key Technologies. Stream processing and aggregation.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 22. Ad Click Aggregator</p><ul><li><p>Very high write rates; counts must be exact.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 23. Metrics Monitoring</p><ul><li><p>Time-series data, heavy writes and reads.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 24. Web Crawler</p><ul><li><p>Distributed work queues, politeness rules.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 25. FB Post Search</p><ul><li><p>Read first: Elasticsearch under Key Technologies. Inverted indexes, search at scale.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 26. Uber</p><ul><li><p>Geo + real-time + matching; builds on Gopuff and Tinder.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 27. Robinhood</p><ul><li><p>Real-time price updates.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 28. Online Chess</p><ul><li><p>Real-time plus contention.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 29. Flash Sale</p><ul><li><p>Contention, write spikes and real-time at once.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 30. Payment System</p><ul><li><p>Idempotency, multi-step processes, consistency.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 31. Google Docs</p><ul><li><p>Collaborative editing (OT/CRDT); the most specialised one.</p></li></ul></li><li data-checked="false"><p><input type="checkbox" disabled> 32. ChatGPT</p><ul><li><p>Streaming responses and long-running inference.</p></li></ul></li></ul>
+<h2 id="core-concepts-and-key-technologies">Core concepts and key technologies</h2>
+<p>Alongside the patterns, Hello Interview has Core Concepts pages (sharding, consistent hashing, CAP theorem, indexing) and Key Technologies pages. Read each the first time it comes up.</p>
+<table><thead><tr><th>Read</th><th>When</th></tr></thead><tbody><tr><td>Redis, Postgres</td><td>Before Phase 1</td></tr><tr><td>Core Concepts: caching, indexing, sharding, CAP</td><td>During Phase 1, as each comes up</td></tr><tr><td>Kafka</td><td>Before #10 WhatsApp</td></tr><tr><td>Flink</td><td>Before #21 Top K and #22 Ad Click Aggregator</td></tr><tr><td>Elasticsearch</td><td>Before #25 FB Post Search</td></tr></tbody></table>
+<h2 id="shortlist-for-an-interview-soon">Shortlist for an interview soon</h2>
+<p>If an interview comes up before you finish, do these 10 first. Between them they cover all seven patterns:</p>
+<p>Bitly, Dropbox, FB News Feed, Ticketmaster, WhatsApp, YouTube, Rate Limiter, Uber, YouTube Top K, Payment System.</p>
+</body>
+</html>
