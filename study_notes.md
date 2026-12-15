@@ -7,7 +7,9 @@ Before starting, read the **Scaling Reads** and **Handling Large Blobs** pattern
 3. **Local Delivery Service (Gopuff)**: more geo-based reads, plus inventory.
 4. **Dropbox**: storing large files (blob storage, presigned URLs, chunking).
 
+
 **Phase 2: Core Medium problems, one new pattern each**
+
 5. **FB News Feed**: fan-out on read vs. write, the classic feed problem.
 6. **Instagram**: news feed plus media uploads.
 7. **YouTube**: large blobs plus video processing.
@@ -25,7 +27,9 @@ Before starting, read the **Scaling Reads** and **Handling Large Blobs** pattern
 19. **Price Tracking Service**: crawling, scheduling and alerts.
 20. **Notification System**: **Multi-step Processes**, retries, fan-out.
 
+
 **Phase 3: Hard problems (mostly combine patterns you already know)**
+
 21. **YouTube Top K**: stream processing and aggregation.
 22. **Ad Click Aggregator**: very high write rates, and the counts must be exact.
 23. **Metrics Monitoring**: time-series data, heavy writes and reads.
