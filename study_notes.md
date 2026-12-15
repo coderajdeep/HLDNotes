@@ -1,5 +1,3 @@
-I'll read through the problem breakdowns on this page, then give you a learning order.
-
 I went through all 32 problem breakdowns on Hello Interview. The site labels 4 as Easy, 16 as Medium and 12 as Hard, and each one is built around a few "patterns" such as Scaling Reads or Real-time Updates. Going straight down the sidebar is the wrong order for a beginner. A better approach is to learn one new pattern at a time, with each problem using what the previous ones taught.
 
 **Phase 1: Foundations (Easy)**
