@@ -1,6 +1,6 @@
 # QUIC
 
-QUIC is a secure transport layer network protocol, originally designed by Google and standardised by the IETF in 2021 (RFC 9000). It makes web traffic faster and more secure.
+QUIC is a secure transport layer protocol, originally designed by Google and standardised by the IETF in 2021 (RFC 9000). It makes web traffic faster and more secure.
 
 > **Name:** Google first expanded it as "Quick UDP Internet Connections". In the official standard, QUIC is just a name, not an acronym.
 

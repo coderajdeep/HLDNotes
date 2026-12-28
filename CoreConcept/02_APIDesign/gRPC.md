@@ -1,5 +1,5 @@
 ### gRPC
-**gRPC (Google Remote Procedure Call)** is a framework for communication between services, commonly used in **microservices**.
+**gRPC (Google Remote Procedure Call)** is a framework for internal service to service communication, commonly used in **microservices**.
 
 It uses **HTTP/2** for transport and **Protocol Buffers (Protobuf)** for defining and serializing messages.
 

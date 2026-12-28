@@ -39,5 +39,6 @@ These are handled by **Layer 4** protocols:
 |----------|--------------------------------|--------------------|
 | TCP      | Transmission Control Protocol  | Reliable           |
 | UDP      | User Datagram Protocol         | Fast, unreliable   |
+| QUIC     | Quick UDP Internet Connections | Top of UDP         |
 
 ---
