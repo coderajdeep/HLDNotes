@@ -5,6 +5,15 @@
 - A **Layer-7 HTTP/HTTPS Load Balancer** can be used. It must support **long-lived connections** and appropriate **timeouts**.
 - **Sticky sessions** may be needed when SSE connection/subscription state is stored locally on a server.
 
+### Example use cases
+
+- Live notifications
+- Stock/crypto price updates
+- Live sports scores
+- Chat/message notifications
+- Progress updates for long-running jobs
+- Real-time dashboards
+
 ### Shared Event Streaming
 
 For scalability, use a shared event system such as **Redis Pub/Sub, Redis Streams, or Kafka**:

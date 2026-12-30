@@ -1,11 +1,12 @@
 ## WebRTC — Web Real-Time Communication
 
-**WebRTC (Web Real-Time Communication)** enables real-time communication between browsers/applications, mainly for:
+**WebRTC (Web Real-Time Communication)** enables real-time communication between browsers/applications. WebRTC primarily uses UDP, though it can fall back to TCP when firewalls or strict networks block UDP. We use WebRTC for mainly :
 
-- 🎥 Video calls
-- 🎙️ Voice calls
-- 📺 Screen sharing
-- 📁 Peer-to-peer data transfer
+- Video calls
+- Voice calls
+- Screen sharing
+- Peer-to-peer data transfer
+- Live document editor
 
 ### How WebRTC works
 
